@@ -29,13 +29,11 @@ sed_i() { # <script> <file> — in-place sed portable across BSD/GNU
 
 prettier="$(want prettier)"
 secretlint="$(want secretlint)"
-preset="$(want @secretlint/secretlint-rule-preset-recommend)"
 markdownlint="$(want markdownlint-cli2)"
 yamllint="$(sed -n 's/^yamllint==\(.*\)$/\1/p' requirements.txt)"
 
 require_version prettier "$prettier"
 require_version secretlint "$secretlint"
-require_version secretlint-rule-preset-recommend "$preset"
 require_version markdownlint-cli2 "$markdownlint"
 require_version yamllint "$yamllint"
 
@@ -46,12 +44,9 @@ sed_i "s|^\( *SECRETLINT_VERSION: \)\".*\"\$|\1\"$secretlint\"|" \
 sed_i "s|^\( *YAMLLINT_VERSION: \)\".*\"\$|\1\"$yamllint\"|" \
   .github/workflows/lint.yml
 
-# The bare-secretlint pattern cannot match inside the preset name: there
-# "@<digit>" only ever follows "-recommend" (same reasoning as check-pins.sh).
 sed_i "
   s|prettier@[0-9][0-9A-Za-z.-]*|prettier@$prettier|g
   s|markdownlint-cli2@[0-9][0-9A-Za-z.-]*|markdownlint-cli2@$markdownlint|g
-  s|secretlint-rule-preset-recommend@[0-9][0-9A-Za-z.-]*|secretlint-rule-preset-recommend@$preset|g
   s|secretlint@[0-9][0-9A-Za-z.-]*|secretlint@$secretlint|g
 " lefthook/common.yml
 

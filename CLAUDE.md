@@ -35,8 +35,8 @@ gh search code --owner bobstrange "bobstrange/gh-workflows" \
 - Consumer configs win over the built-in fallbacks: yamllint / markdownlint fall back
   to a relaxed 120-column config only when the repo has none
 - A consumer with its own `.secretlintrc.json` must also pin `secretlint` and every
-  referenced rule in its `package.json` — the npx fallback installs only the
-  recommend preset
+  referenced rule in its `package.json` — the npx fallback has only secretlint's
+  built-in rules
 - Hook names in `lefthook/common.yml` keep their `common-` prefix (collision-safety
   with consumer configs); hooks are never stricter than CI (markdownlint / yamllint
   hooks stay inactive in repos without a config). Exception: `common-trailing-whitespace`

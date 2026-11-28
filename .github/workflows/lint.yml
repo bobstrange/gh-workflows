@@ -38,7 +38,7 @@ jobs:
       # (node_modules/.bin, installed by npm ci below) wins where noted, so
       # repos that track versions via Dependabot are never overridden.
       PRETTIER_VERSION: "3.10.1"
-      SECRETLINT_VERSION: "13.0.4"
+      SECRETLINT_VERSION: "14.1.0"
       YAMLLINT_VERSION: "1.38.0"
       # Root CLAUDE.md loads every session; past this it stops being followed
       # reliably. Overflow belongs in .claude/rules/ (path-scoped). Mirrored
@@ -177,9 +177,9 @@ jobs:
       - name: secretlint
         if: ${{ !cancelled() }}
         # The repo-local bin is only used together with the repo's own
-        # config: the npx fallback installs just the recommend preset, and
-        # a repo-local install only has the rules its package.json declares
-        # — mixing the two fails at rule load, not at lint.
+        # config: the npx fallback has only the rules built into secretlint,
+        # and a repo-local install only has the rules its package.json
+        # declares — mixing the two fails at rule load, not at lint.
         run: |
           rc=".secretlintrc.json"
           if [ -f "$rc" ] && [ -x node_modules/.bin/secretlint ]; then
@@ -189,8 +189,5 @@ jobs:
               rc="$RUNNER_TEMP/secretlintrc.json"
               echo '{"rules":[{"id":"@secretlint/secretlint-rule-preset-recommend"}]}' > "$rc"
             fi
-            npx --yes \
-              --package "secretlint@$SECRETLINT_VERSION" \
-              --package "@secretlint/secretlint-rule-preset-recommend@$SECRETLINT_VERSION" \
-              -- secretlint --secretlintrc "$rc" "**/*"
+            npx --yes "secretlint@$SECRETLINT_VERSION" --secretlintrc "$rc" "**/*"
           fi

@@ -61,8 +61,8 @@ pre-commit:
         {staged_files}
     common-secretlint:
       # No glob: secrets live in the files a filter would skip (*.pem,
-      # .npmrc, extensionless keys). The npx fallback has only the recommend
-      # preset, hence repo-local bin only alongside the repo's own rc.
+      # .npmrc, extensionless keys). The npx fallback has only secretlint's
+      # built-in rules, hence repo-local bin only alongside the repo's own rc.
       run: >-
         sh -c 'rc=.secretlintrc.json;
         if [ -f "$rc" ] && [ -x node_modules/.bin/secretlint ]; then
@@ -70,8 +70,5 @@ pre-commit:
         else
         if [ ! -f "$rc" ]; then rc="$(mktemp)";
         printf "%s" "{\"rules\":[{\"id\":\"@secretlint/secretlint-rule-preset-recommend\"}]}" > "$rc"; fi;
-        npx --yes
-        --package secretlint@13.0.4
-        --package @secretlint/secretlint-rule-preset-recommend@13.1.0
-        -- secretlint --secretlintrc "$rc" "$@"; fi' --
+        npx --yes secretlint@14.1.0 --secretlintrc "$rc" "$@"; fi' --
         {staged_files}
