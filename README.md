@@ -193,6 +193,9 @@ automatically — CI immediately, hooks within `refetch_frequency`.
 
 - Version pins: a repo-local pin (`package.json` + **npm** lockfile) wins; the inline
   pins here are fallbacks for repos without one (pnpm/yarn repos get the fallbacks)
+- Actions inside `lint.yml` (and their transitive dependencies) are locked by this
+  repo's `.github/workflows/actions.lock`, so consumers run the locked commits without
+  a lockfile of their own
 - Lint configs: the repo's own yamllint / markdownlint / secretlint configs win;
   without them, relaxed 120-column fallbacks (and the secretlint recommend preset)
   apply. A custom `.secretlintrc.json` requires pinning secretlint and its rules in
