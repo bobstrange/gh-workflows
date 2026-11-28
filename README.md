@@ -197,9 +197,9 @@ automatically — CI immediately, hooks within `refetch_frequency`.
   repo's `.github/workflows/actions.lock`, so consumers run the locked commits without
   a lockfile of their own
 - Lint configs: the repo's own yamllint / markdownlint / secretlint configs win;
-  without them, relaxed 120-column fallbacks (and the secretlint recommend preset)
-  apply. A custom `.secretlintrc.json` requires pinning secretlint and its rules in
-  `package.json`
+  without them, relaxed 120-column fallbacks (and secretlint's built-in recommend
+  preset) apply. A custom `.secretlintrc.json` that references a non-built-in rule
+  requires pinning secretlint and that rule in `package.json`
 - Repo-specific jobs (tests, language toolchains) stay in each repo's own workflow,
   next to the caller job — see the escape hatches below
 

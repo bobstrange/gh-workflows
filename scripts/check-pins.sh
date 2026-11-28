@@ -38,11 +38,8 @@ check .github/workflows/lint.yml YAMLLINT_VERSION \
   "$(lint_env YAMLLINT_VERSION)" \
   "$(sed -n 's/^yamllint==\(.*\)$/\1/p' requirements.txt)"
 
-# Every inline <package>@<version> occurrence in the hooks config. The
-# secretlint pattern cannot match inside the preset name: there "@<digit>"
-# only ever follows "-recommend".
-for pkg in prettier secretlint markdownlint-cli2 \
-  @secretlint/secretlint-rule-preset-recommend; do
+# Every inline <package>@<version> occurrence in the hooks config.
+for pkg in prettier secretlint markdownlint-cli2; do
   versions="$(grep -oE "$pkg@[0-9][0-9A-Za-z.-]*" lefthook/common.yml |
     sed "s|^$pkg@||" | sort -u)"
   if [ -z "$versions" ]; then

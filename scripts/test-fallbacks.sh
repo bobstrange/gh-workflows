@@ -92,7 +92,7 @@ printf '{"a":1}\n' > ugly.json
 expect_fail "unformatted json" prettier
 rm ugly.json
 
-echo "== secretlint: npx fallback loads the recommend preset cleanly"
+echo "== secretlint: npx fallback loads the built-in recommend preset cleanly"
 run_step secretlint
 
 echo "all fallback paths behave"
