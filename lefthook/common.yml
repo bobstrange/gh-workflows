@@ -23,7 +23,7 @@ pre-commit:
       run: >-
         sh -c 'if [ -x node_modules/.bin/prettier ];
         then node_modules/.bin/prettier --check "$@";
-        else npx --yes prettier@3.9.6 --check "$@"; fi' --
+        else npx --yes prettier@3.10.1 --check "$@"; fi' --
         {staged_files}
     common-markdownlint:
       glob: "*.md"
@@ -34,7 +34,7 @@ pre-commit:
         ls .markdownlint-cli2.* >/dev/null 2>&1; } || exit 0;
         if [ -x node_modules/.bin/markdownlint-cli2 ];
         then node_modules/.bin/markdownlint-cli2 "$@";
-        else npx --yes markdownlint-cli2@0.23.2 "$@"; fi' --
+        else npx --yes markdownlint-cli2@0.24.1 "$@"; fi' --
         {staged_files}
     common-shellcheck:
       # Do not widen to CI's other names (*.zsh, .bashrc): consumers drop
@@ -72,6 +72,6 @@ pre-commit:
         printf "%s" "{\"rules\":[{\"id\":\"@secretlint/secretlint-rule-preset-recommend\"}]}" > "$rc"; fi;
         npx --yes --prefer-offline
         --package secretlint@13.0.4
-        --package @secretlint/secretlint-rule-preset-recommend@13.0.4
+        --package @secretlint/secretlint-rule-preset-recommend@13.1.0
         -- secretlint --secretlintrc "$rc" "$@"; fi' --
         {staged_files}

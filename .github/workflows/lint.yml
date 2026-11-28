@@ -37,7 +37,7 @@ jobs:
       # Fallback pins for repos without a package.json. A repo-local pin
       # (node_modules/.bin, installed by npm ci below) wins where noted, so
       # repos that track versions via Dependabot are never overridden.
-      PRETTIER_VERSION: "3.9.6"
+      PRETTIER_VERSION: "3.10.1"
       SECRETLINT_VERSION: "13.0.4"
       YAMLLINT_VERSION: "1.38.0"
       # Root CLAUDE.md loads every session; past this it stops being followed
