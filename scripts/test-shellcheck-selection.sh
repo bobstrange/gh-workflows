@@ -24,7 +24,8 @@ fail() {
   exit 1
 }
 
-pinned="$(grep -o 'ludeeus/action-shellcheck@[0-9a-f]\{40\}' "$workflow" | head -1 | cut -d@ -f2)"
+ref="$(grep -o 'ludeeus/action-shellcheck@[^[:space:]]*' "$workflow" | head -1)"
+pinned="$(yq ".dependencies[\"$ref\"].commit | sub(\"^sha1-\"; \"\")" "$repo/.github/workflows/actions.lock")"
 [ "$pinned" = "$action_sha" ] ||
   fail "action-shellcheck pin moved to $pinned; re-read its file discovery and update action_sha"
 

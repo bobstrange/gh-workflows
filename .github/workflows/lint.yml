@@ -45,12 +45,10 @@ jobs:
       # in lefthook/common.yml.
       CLAUDE_MD_MAX_WORDS: "500"
     steps:
-      # Actions are pinned to commit SHAs: this layer fans out to every
-      # consumer repo, and a moving tag can be re-pointed instantly by a
-      # compromised maintainer account — the Dependabot cooldown only
-      # protects pins that a tag move cannot touch. Dependabot keeps SHA
-      # pins (and the version comments) updated.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # actions.lock pins these for consumer runs too: a tag can be re-pointed
+      # by a compromised maintainer, and the Dependabot cooldown only protects
+      # pins a tag move cannot touch.
+      - uses: actions/checkout@v7.0.1
         with:
           # npm/npx below execute registry code; don't leave a token in
           # .git/config for it to read
@@ -73,7 +71,7 @@ jobs:
 
       - name: shellcheck
         if: ${{ !cancelled() }}
-        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
+        uses: ludeeus/action-shellcheck@2.0.0
         with:
           # The action splits this on whitespace, so appending is enough —
           # node_modules stays excluded whatever the consumer passes.
@@ -132,7 +130,7 @@ jobs:
           echo "path=$config" >> "$GITHUB_OUTPUT"
       - name: markdownlint
         if: ${{ !cancelled() && inputs.markdownlint_enabled }}
-        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff # v24
+        uses: DavidAnson/markdownlint-cli2-action@v24.2.0
         with:
           config: ${{ steps.mdconfig.outputs.path }}
           globs: |
@@ -141,7 +139,7 @@ jobs:
 
       - name: actionlint
         if: ${{ !cancelled() }}
-        uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2
+        uses: raven-actions/actionlint@v2.2.0
 
       # setup-node's `cache: npm` requires a lockfile, hence the split on
       # package-lock.json (npm only — pnpm/yarn repos fall back to the
@@ -149,13 +147,13 @@ jobs:
       # on the same major for repos that pin one.
       - name: Set up node (.node-version)
         if: ${{ !cancelled() && hashFiles('package-lock.json') != '' && hashFiles('.node-version') != '' }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .node-version
           cache: npm
       - name: Set up node (runner default)
         if: ${{ !cancelled() && hashFiles('package-lock.json') != '' && hashFiles('.node-version') == '' }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@v7.1.0
         with:
           cache: npm
       - name: npm ci

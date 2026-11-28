@@ -43,8 +43,9 @@ gh search code --owner bobstrange "bobstrange/gh-workflows" \
   checks every file type where CI only covers prettier's, because leftover conflict
   markers are worth blocking at commit time
 - The `CLAUDE.md size` limit is set in `lint.yml` and mirrored in `common.yml`
-- All `uses:` are SHA-pinned with a trailing version comment — never re-point them to
-  a mutable tag; checkout keeps `persist-credentials: false`
+- `uses:` refs are locked by `.github/workflows/actions.lock`, which also governs
+  consumers' `lint.yml` runs — regenerate it with `gh actions-lock`, never hand-edit;
+  checkout keeps `persist-credentials: false`
 
 ## Version pins
 
