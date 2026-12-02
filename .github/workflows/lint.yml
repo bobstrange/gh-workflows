@@ -130,7 +130,7 @@ jobs:
           echo "path=$config" >> "$GITHUB_OUTPUT"
       - name: markdownlint
         if: ${{ !cancelled() && inputs.markdownlint_enabled }}
-        uses: DavidAnson/markdownlint-cli2-action@v24.2.0
+        uses: DavidAnson/markdownlint-cli2-action@v25.1.0
         with:
           config: ${{ steps.mdconfig.outputs.path }}
           globs: |
