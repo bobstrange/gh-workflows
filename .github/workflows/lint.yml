@@ -147,13 +147,13 @@ jobs:
       # on the same major for repos that pin one.
       - name: Set up node (.node-version)
         if: ${{ !cancelled() && hashFiles('package-lock.json') != '' && hashFiles('.node-version') != '' }}
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           cache: npm
       - name: Set up node (runner default)
         if: ${{ !cancelled() && hashFiles('package-lock.json') != '' && hashFiles('.node-version') == '' }}
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
       - name: npm ci
